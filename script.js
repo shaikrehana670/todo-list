@@ -1,0 +1,5 @@
+const form=document.querySelector("#taskForm"), input=document.querySelector("#taskInput"), list=document.querySelector("#tasks"), count=document.querySelector("#count");
+let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
+function render(){list.innerHTML="";tasks.forEach((task,i)=>{const li=document.createElement("li");if(task.done)li.classList.add("done");const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.addEventListener("change",()=>{tasks[i].done=check.checked;save()});const span=document.createElement("span");span.textContent=task.text;const del=document.createElement("button");del.textContent="Delete";del.className="delete";del.addEventListener("click",()=>{tasks.splice(i,1);save()});li.append(check,span,del);list.append(li)});count.textContent=`${tasks.filter(t=>!t.done).length} task(s) remaining`;}
+function save(){localStorage.setItem("tasks",JSON.stringify(tasks));render()}
+form.addEventListener("submit",e=>{e.preventDefault();tasks.push({text:input.value.trim(),done:false});input.value="";save()});render();
